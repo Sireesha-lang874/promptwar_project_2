@@ -35,8 +35,13 @@ as $$
 $$;
 
 -- ============================================================================
--- 2. ENABLE RLS ON ALL TABLES
+-- 2. GRANT SCHEMA/TABLE ACCESS & ENABLE RLS ON ALL TABLES
 -- ============================================================================
+grant usage on schema public to anon, authenticated;
+grant select on public.disasters, public.relief_centres, public.risk_alerts to anon, authenticated;
+grant select, insert, update, delete on all tables in schema public to authenticated;
+grant usage, select on all sequences in schema public to authenticated;
+
 alter table public.profiles enable row level security;
 alter table public.disasters enable row level security;
 alter table public.relief_centres enable row level security;
