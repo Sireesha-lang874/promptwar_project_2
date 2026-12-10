@@ -1,0 +1,107 @@
+@import "tailwindcss";
+@import "leaflet/dist/leaflet.css";
+
+:root {
+  --bg-primary: #fff8fc;
+  --bg-surface: #ffffff;
+  --bg-surface-warm: #fffbfe;
+  --lavender: #ede1ff;
+  --soft-purple: #dcc8fa;
+  --primary-purple: #6f45a8;
+  --deep-purple: #452568;
+  --blush-pink: #f8d7e9;
+  --soft-pink: #fceaf3;
+  --text-primary: #292235;
+  --text-secondary: #665b72;
+  --border-subtle: #eadcf5;
+
+  --success-text: #146c43;
+  --success-bg: #dcfce7;
+  --warning-text: #9a3412;
+  --warning-bg: #fef3c7;
+  --critical-text: #b91c1c;
+  --critical-bg: #fee2e2;
+
+  --font-scale: 1;
+}
+
+html[data-contrast="high"] {
+  --bg-primary: #ffffff;
+  --bg-surface: #ffffff;
+  --bg-surface-warm: #ffffff;
+  --lavender: #e5d4ff;
+  --soft-purple: #c5a3f7;
+  --primary-purple: #452568;
+  --deep-purple: #261140;
+  --blush-pink: #f3c1dc;
+  --soft-pink: #f9ddec;
+  --text-primary: #120c1a;
+  --text-secondary: #2e243a;
+  --border-subtle: #452568;
+}
+
+@theme inline {
+  --color-background: var(--bg-primary);
+  --color-foreground: var(--text-primary);
+  --color-surface: var(--bg-surface);
+  --color-lavender: var(--lavender);
+  --color-soft-purple: var(--soft-purple);
+  --color-primary-purple: var(--primary-purple);
+  --color-deep-purple: var(--deep-purple);
+  --color-blush-pink: var(--blush-pink);
+  --color-soft-pink: var(--soft-pink);
+  --color-text-secondary: var(--text-secondary);
+  --color-border-subtle: var(--border-subtle);
+  --font-sans: "Plus Jakarta Sans", "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+html {
+  font-size: calc(16px * var(--font-scale));
+  scroll-behavior: smooth;
+}
+
+html[data-reduced-motion="true"],
+html[data-reduced-motion="true"] * {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+  scroll-behavior: auto !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html,
+  html * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+body {
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  font-family: var(--font-geist-sans), system-ui, -apple-system, sans-serif;
+  line-height: 1.55;
+}
+
+/* Accessible focus rings */
+:focus-visible {
+  outline: 3px solid var(--primary-purple);
+  outline-offset: 2px;
+}
+
+/* Subtle calm gradient helpers */
+.bg-resq-hero {
+  background: linear-gradient(135deg, #fff8fc 0%, #fceaf3 45%, #ede1ff 100%);
+}
+
+.bg-resq-card-soft {
+  background: linear-gradient(145deg, #ffffff 0%, #fff8fc 60%, #fceaf3 100%);
+}
+
+.leaflet-container {
+  font-family: inherit;
+  z-index: 1;
+}
